@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Research Atlas</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="evolution.css?v=17">
+<link rel="stylesheet" href="keywords.css?v=3">
+<link rel="stylesheet" href="institutions.css?v=3">
+<script defer src="app.js?v=6"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="#/nebula" aria-label="LLM Research Atlas">
+    <span class="logo-text"><b>LLM Research Atlas</b></span>
+  </a>
+  <nav class="tabs" id="tabs" aria-label="主导航">
+    <a href="#/nebula" data-route="nebula">知识星云</a>
+    <a href="#/topics" data-route="topics">主题演化</a>
+    <a href="#/keywords" data-route="keywords">关键词宇宙</a>
+    <a href="#/institutions" data-route="institutions">机构</a>
+  </nav>
+  <div class="meta">
+    <span class="pill"><i class="dot"></i>278,217 papers</span>
+    <span class="pill">OpenAlex · 2017—2026</span>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 01 知识星云 -->
+  <section class="route" id="route-nebula">
+    <iframe id="nebula-frame" title="知识星云"
+            data-src="nebula-demo/full/index.html?embed=1"
+            allow="fullscreen"></iframe>
+  </section>
+
+  <!-- 02 主题演化 -->
+  <section class="route page" id="route-topics" hidden>
+    <div class="page-inner">
+      <div class="evo-root" id="evoRoot">
+        <div class="evo-layout">
+          <aside class="card evo-year-panel" id="evoYearPanel"></aside>
+          <div class="evo-topline">
+            <div class="evo-breadcrumb" id="evoBreadcrumb"></div>
+            <div class="evo-controls">
+              <div class="seg" id="evoMetric">
+                <span class="on" data-metric="share">占比</span>
+                <span data-metric="count">绝对量</span>
+              </div>
+            </div>
+          </div>
+          <div class="card evo-chart-card">
+            <svg id="evoSvg" role="img" aria-label="大模型主题演化河流图"></svg>
+            <div class="evo-tooltip" id="evoTooltip"></div>
+          </div>
+        </div>
+
+        <article class="card evo-info" id="evoInfo" hidden>
+          <button class="evo-info-close" id="evoInfoClose" aria-label="关闭">×</button>
+          <div class="evo-info-main">
+            <div class="evo-info-text">
+              <div class="evo-info-kicker" id="evoInfoKicker"></div>
+              <h2 class="evo-info-name" id="evoInfoName"></h2>
+              <div class="evo-info-meta" id="evoInfoMeta"></div>
+              <p class="evo-info-desc" id="evoInfoDesc"></p>
+              <button class="evo-info-drill" id="evoInfoDrill" hidden></button>
+            </div>
+            <div class="evo-info-aside">
+              <h4>被引最多的论文</h4>
+              <ol class="evo-info-papers" id="evoInfoPapers"></ol>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 关键词宇宙 -->
+  <section class="route page" id="route-keywords" hidden>
+    <div class="page-inner">
+      <div class="kw-root" id="kwRoot">
+        <div class="kw-layout">
+          <aside class="card kw-panel">
+            <h3>视图控制</h3>
+            <div class="kw-ctrl">
+              <label><span>关键词数量</span><span id="kwTopNVal">Top 150</span></label>
+              <div class="seg" id="kwTopN"><span data-v="100">100</span><span class="on" data-v="150">150</span><span data-v="200">200</span></div>
+            </div>
+            <div class="kw-ctrl">
+              <label><span>共现阈值</span><span id="kwThVal">≥ 50</span></label>
+              <div class="seg" id="kwTh"><span data-v="20">≥20</span><span class="on" data-v="50">≥50</span><span data-v="100">≥100</span></div>
+            </div>
+            <div class="kw-ctrl">
+              <label><span>年份范围</span><span id="kwYearVal">2017 — 2026</span></label>
+              <div class="kw-years">
+                <select id="kwYearFrom" aria-label="起始年份"></select><span>—</span><select id="kwYearTo" aria-label="结束年份"></select>
+                <button class="kw-linkbtn" id="kwYearAll">全部</button>
+              </div>
+            </div>
+            <div class="kw-ctrl">
+              <label><span>领域</span><span id="kwFieldVal">全部</span></label>
+              <div class="kw-chips" id="kwFieldChips"></div>
+            </div>
+            <div class="kw-rise">
+              <h4>近两年升温 · 2025—2026</h4>
+              <ol id="kwRise"></ol>
+            </div>
+          </aside>
+
+          <div class="kw-topline">
+            <div class="kw-search">
+              <span class="kw-search-icon">⌕</span>
+              <input id="kwSearchInput" type="text" placeholder="搜索关键词，如 reasoning / retrieval…" autocomplete="off" aria-label="搜索关键词">
+              <div class="kw-suggest" id="kwSuggest" hidden></div>
+            </div>
+            <div class="kw-controls">
+              <div class="seg" id="kwLayout"><span class="on" data-v="force">力导向</span><span data-v="cluster">聚类</span></div>
+              <button class="kw-reset" id="kwReset">重置视图</button>
+            </div>
+          </div>
+
+          <div class="card kw-chart-card">
+            <div class="kw-chart-top"><span>关键词共现网络 · CO-OCCURRENCE</span><span id="kwStats"></span></div>
+            <div class="kw-chart-body" id="kwChartBody">
+              <svg id="kwSvg" role="img" aria-label="关键词共现网络"></svg>
+              <div class="kw-legend" aria-hidden="true"><span>边缘 · 低频</span><i></i><span>核心 · 高频</span></div>
+            </div>
+          </div>
+        </div>
+
+        <article class="card kw-info" id="kwInfo" hidden>
+          <button class="kw-info-close" id="kwInfoClose" aria-label="关闭">×</button>
+          <div class="kw-info-main">
+            <div>
+              <div class="kw-info-kicker" id="kwInfoKicker"></div>
+              <h2 class="kw-info-name" id="kwInfoName"></h2>
+              <div class="kw-info-meta" id="kwInfoMeta"></div>
+              <div class="kw-info-co">
+                <h4>当前视图内共现排名</h4>
+                <div id="kwInfoCo"></div>
+              </div>
+            </div>
+            <div class="kw-info-aside">
+              <h4>被引最多的论文</h4>
+              <ol class="kw-info-papers" id="kwInfoPapers"></ol>
+            </div>
+          </div>
+        </article>
+        <div class="kw-tooltip" id="kwTooltip"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 机构 -->
+  <section class="route page" id="route-institutions" hidden>
+    <div class="page-inner">
+      <div class="inst-layout inst-root" id="instRoot">
+        <aside class="inst-panel">
+          <h3>筛选 · Filters</h3>
+          <div class="inst-search">
+            <span class="inst-search-icon">⌕</span>
+            <input id="instSearchInput" type="text" placeholder="搜索机构，如 Tsinghua / Microsoft…" autocomplete="off" aria-label="搜索机构">
+            <div class="inst-suggest" id="instSuggest" hidden></div>
+          </div>
+          <div class="inst-ctrl">
+            <label><span>年份范围</span><span id="instYearVal">2017 — 2026</span></label>
+            <div class="inst-years">
+              <select id="instYearFrom" aria-label="起始年份"></select><span>—</span><select id="instYearTo" aria-label="结束年份"></select>
+              <button class="inst-linkbtn" id="instYearAll">全部</button>
+            </div>
+          </div>
+          <div class="inst-ctrl">
+            <label><span>领域</span><span id="instFieldVal">全部</span></label>
+            <div class="inst-chips" id="instFieldChips"></div>
+          </div>
+        </aside>
+
+        <div class="inst-main">
+          <div class="card inst-card">
+            <div class="inst-card-top"><span>Top 机构 · 学科分布</span>
+              <div class="inst-top-ctrls">
+                <div class="seg" id="instBarN"><span data-v="10">10</span><span class="on" data-v="20">20</span><span data-v="30">30</span></div>
+                <div class="seg" id="instSort"><span class="on" data-v="papers">论文数</span><span data-v="cited">被引</span></div>
+              </div>
+            </div>
+            <div class="inst-bars-body" id="instBarsBody"></div>
+          </div>
+
+          <div class="card inst-card">
+            <div class="inst-card-top"><span>机构合作网络 · Collaboration</span>
+              <div class="inst-top-ctrls">
+                <div class="seg" id="instNetN" title="显示的机构数量（按论文数取前 N 家）"><span data-v="20">20 家</span><span class="on" data-v="30">30 家</span><span data-v="40">40 家</span></div>
+                <div class="seg" id="instTh" title="只保留共同署名次数 ≥ 该值的合作边"><span data-v="20">≥20 次</span><span class="on" data-v="50">≥50 次</span><span data-v="100">≥100 次</span></div>
+                <button class="inst-reset" id="instReset">重置视图</button>
+                <span class="inst-statspan" id="instNetStats"></span>
+              </div>
+            </div>
+            <div class="inst-net-body" id="instNetBody">
+              <svg id="instSvg" role="img" aria-label="机构合作网络"></svg>
+              <div class="inst-legend" aria-hidden="true"><span>边缘 · 少</span><i></i><span>核心 · 多</span></div>
+            </div>
+          </div>
+
+          <article class="card inst-info" id="instInfo" hidden>
+            <button class="inst-info-close" id="instInfoClose" aria-label="关闭">×</button>
+            <div class="inst-info-main">
+              <div>
+                <div class="inst-info-kicker" id="instInfoKicker"></div>
+                <h2 class="inst-info-name" id="instInfoName"></h2>
+                <div class="inst-info-meta" id="instInfoMeta"></div>
+                <div class="inst-info-co">
+                  <h4>当前视图内合作 Top 5</h4>
+                  <div id="instInfoCo"></div>
+                </div>
+              </div>
+              <div class="inst-info-aside">
+                <h4>被引最多的论文</h4>
+                <ol class="inst-info-papers" id="instInfoPapers"></ol>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="inst-tooltip" id="instTooltip"></div>
+    </div>
+  </section>
+
+</main>
+<script src="data/evolution-data.js"></script>
+<script src="data/keywords-data.js?v=2"></script>
+<script src="data/institutions-data.js?v=1"></script>
+<script src="vendor/d3.min.js"></script>
+<script src="evolution.js?v=20"></script>
+<script src="keywords.js?v=6"></script>
+<script src="institutions.js?v=10"></script>
+</body>
+</html>

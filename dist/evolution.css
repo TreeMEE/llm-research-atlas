@@ -1,0 +1,163 @@
+/* ============ 大模型主题演化 ============ */
+.evo-root{color:#1a1a2e;font-family:inherit}
+
+/* 工具栏 */
+.evo-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  margin-bottom:16px;flex-wrap:wrap}
+.evo-breadcrumb{display:flex;align-items:center;gap:6px;font-size:16px;color:#3a3a4a;
+  font-family:"Times New Roman",Georgia,"Songti SC",serif;letter-spacing:.01em;
+  min-width:0;overflow:hidden;white-space:nowrap}
+.evo-crumb{border:1px solid transparent;background:transparent;font-family:inherit;font-size:16px;
+  color:#555;padding:5px 12px;border-radius:999px;cursor:pointer;transition:.15s;white-space:nowrap}
+.evo-crumb:hover{color:#262277;background:rgba(103,142,201,.10)}
+.evo-crumb.active{color:#262277;font-weight:600;border-color:rgba(38,34,119,.18);background:#fff;
+  box-shadow:0 1px 3px rgba(38,34,119,.08)}
+.evo-crumb .sep{color:#b0b0b5;margin:0 2px}
+.evo-controls{display:flex;align-items:center;gap:10px}
+.evo-controls .seg{display:flex;gap:4px;border:1px solid rgba(38,34,119,.10);border-radius:10px;
+  padding:3px;background:rgba(103,142,201,.06)}
+.evo-controls .seg span{font-size:13px;color:#6d6d80;padding:6px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.evo-controls .seg span:active{transform:scale(.96)}
+.evo-controls .seg span.on{color:#262277;font-weight:600;background:#fff;box-shadow:0 1px 3px rgba(38,34,119,.10)}
+
+/* 布局：左年度概览 + 右河流图；整块高度撑满视口，图是视觉核心 */
+.evo-layout{display:grid;grid-template-columns:268px minmax(0,1fr);
+  grid-template-rows:38px minmax(0,1fr);gap:10px 16px;align-items:stretch;
+  height:calc(100vh - 64px - 32px - 34px);min-height:460px}
+.evo-topline{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;min-width:0}
+.evo-year-panel{grid-column:1;grid-row:1 / span 2}
+.evo-chart-card{grid-column:2;grid-row:2;display:flex;flex-direction:column;min-height:0}
+
+/* 左侧年度概览 */
+.evo-year-panel{
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(38,34,119,.08);
+  border-radius:18px;
+  box-shadow:0 1px 2px rgba(38,34,119,.04),0 12px 32px rgba(38,34,119,.07);
+  padding:14px 12px 16px;
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  display:flex;flex-direction:column;min-height:0;
+}
+.yp-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:2px}
+.yp-year{
+  font-family:"Times New Roman",Georgia,"Songti SC",serif;
+  font-size:50px;line-height:1;font-weight:400;letter-spacing:-.02em;color:#1a1a2e;
+  font-variant-numeric:lining-nums;flex:1;text-align:center;
+}
+.yp-arrow{width:30px;height:30px;border-radius:50%;border:1px solid rgba(38,34,119,.14);
+  background:#fff;color:#4a4a6a;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;
+  flex:0 0 auto;transition:.15s}
+.yp-arrow:hover:not(:disabled){background:#262277;color:#fff;border-color:#262277}
+.yp-arrow:disabled{opacity:.28;cursor:default}
+.yp-sub{font-size:12.5px;font-weight:600;color:#262277;margin-top:6px;text-align:center;line-height:1.35}
+.yp-meta{font-size:12px;color:#6d6d80;margin-top:4px;text-align:center}
+.yp-list{margin-top:14px;display:flex;flex-direction:column;gap:2px;overflow:auto;min-height:0;scrollbar-width:thin}
+.yp-row{display:block;width:100%;border:none;background:transparent;font-family:inherit;
+  padding:7px 6px;border-radius:9px;cursor:pointer;text-align:left;transition:background .13s}
+.yp-row:hover:not(:disabled){background:rgba(103,142,201,.09)}
+.yp-row.sel{background:rgba(38,34,119,.10)}
+.yp-row.sel .nm{color:#262277;font-weight:600}
+.yp-row.others .nm{color:#8a8798}
+.yp-row:disabled{cursor:default}
+.yp-top{display:flex;align-items:flex-start;gap:6px;min-width:0}
+.yp-row .sw{width:9px;height:9px;border-radius:3px;flex:0 0 auto;margin-top:4px}
+.yp-row .nm{flex:1;min-width:0;font-size:13.5px;color:#1a1a2e;line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif;letter-spacing:-.01em}
+.yp-row .sh{font-size:12.5px;color:#2b2b3a;font-variant-numeric:tabular-nums;white-space:nowrap;flex:0 0 auto}
+.yp-row .dl{font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:34px;text-align:right}
+.yp-row .dl.up{color:#3f7a5a}
+.yp-row .dl.down{color:#b3544f}
+.yp-row .dl.flat{color:#9a9aa8}
+.yp-bar{height:5px;border-radius:999px;background:rgba(38,34,119,.07);margin-top:5px;overflow:hidden}
+.yp-bar i{display:block;height:100%;border-radius:999px;opacity:.9}
+
+/* 图表卡片 */
+.evo-chart-card{
+  background:linear-gradient(170deg,#fff8fc 0%,#f6f4fb 48%,#f0f4fb 100%);
+  border:1px solid rgba(38,34,119,.07);border-radius:18px;
+  box-shadow:0 1px 2px rgba(38,34,119,.03),0 12px 32px rgba(38,34,119,.06);
+  padding:14px 16px 8px;position:relative;min-width:0;
+}
+#evoSvg{flex:1 1 0;width:100%;height:100%;min-height:0;display:block}
+.evo-axis text{fill:#6b6b80;font-size:12px;
+  font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif}
+.evo-axis .domain,.evo-axis .tick line{stroke:#e2e2ea}
+.evo-direct text{font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif;letter-spacing:-.01em}
+.evo-band{transition:opacity .15s}
+.evo-band.dimmed{opacity:.22}
+.evo-crosshair{stroke:rgba(38,34,119,.5);stroke-width:1;stroke-dasharray:3 3}
+
+/* tooltip：只显示悬浮的那一条 */
+.evo-tooltip{position:fixed;left:0;top:0;transform:none;pointer-events:none;background:rgba(255,255,255,.97);
+  border:1px solid rgba(38,34,119,.14);border-radius:12px;padding:12px 15px;
+  box-shadow:0 10px 34px rgba(38,34,119,.18);
+  opacity:0;visibility:hidden;transition:opacity .12s;z-index:80;min-width:180px;max-width:300px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.evo-tooltip.show{opacity:1;visibility:visible}
+.evo-tt-year{font-size:12.5px;color:#6d6d80;font-variant-numeric:tabular-nums}
+.evo-tt-one{display:flex;align-items:center;gap:8px;margin-top:3px}
+.evo-tt-one .sw{width:10px;height:10px;border-radius:3px;flex:0 0 auto}
+.evo-tt-one .nm{font-size:14px;font-weight:600;color:#1a1a2e;
+  font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif}
+.evo-tt-big{font-size:30px;font-weight:700;color:#262277;line-height:1.15;margin-top:4px;
+  font-family:"Times New Roman",Georgia,serif;font-variant-numeric:lining-nums}
+.evo-tt-sub{font-size:11.5px;color:#6d6d80;margin-top:2px;font-variant-numeric:tabular-nums}
+
+.evo-error{padding:60px 20px;text-align:center;font-size:14px;line-height:1.9;color:#8a5a6a}
+.evo-error code{background:rgba(38,34,119,.07);padding:2px 6px;border-radius:5px;font-size:12px}
+
+@media (max-width:1080px){
+  .evo-layout{grid-template-columns:1fr;grid-template-rows:auto auto auto;height:auto}
+  .evo-topline{grid-column:1;grid-row:1}
+  .evo-year-panel{grid-column:1;grid-row:2}
+  .evo-chart-card{grid-column:1;grid-row:3;min-height:440px}
+  .yp-year{font-size:46px}
+}
+
+
+/* ============ topic 介绍卡片 ============ */
+.evo-info{
+  margin-top:16px;padding:26px 30px 28px;
+  background:linear-gradient(170deg,#fffdfd 0%,#fbf9fe 55%,#f7f6fc 100%);
+  border-color:rgba(38,34,119,.09);
+}
+.evo-info[hidden]{display:none}
+.evo-info-main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+  gap:34px;align-items:start;padding-right:26px}
+.evo-info-kicker{display:flex;align-items:center;gap:9px;font-size:10.5px;font-weight:600;
+  letter-spacing:.08em;color:#678EC9;line-height:1.4}
+.evo-info-kicker::before{content:"";width:8px;height:8px;border-radius:50%;flex:0 0 auto;
+  background:linear-gradient(135deg,#FFCEE3,#678EC9 55%,#262277)}
+.evo-info-name{margin:10px 0 0;font-family:"Times New Roman",Georgia,"Songti SC",serif;
+  font-size:29px;font-weight:400;line-height:1.16;letter-spacing:-.01em;color:#1a1a2e}
+.evo-info-meta{margin-top:8px;font-size:12.5px;color:#6d6d80;
+  font-variant-numeric:tabular-nums;font-family:"Helvetica Neue",Arial,sans-serif}
+.evo-info-desc{margin:15px 0 0;font-size:14.5px;line-height:1.9;color:#3a3a4c;
+  font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif;max-width:660px}
+.evo-info-drill{margin-top:18px;font-family:inherit;font-size:13px;font-weight:600;
+  color:#262277;background:rgba(38,34,119,.06);border:1px solid rgba(38,34,119,.16);
+  border-radius:999px;padding:8px 16px;cursor:pointer;transition:.15s}
+.evo-info-drill:hover{background:#262277;color:#fff;border-color:#262277}
+.evo-info-drill:active{transform:scale(.97)}
+.evo-info-aside h4{margin:2px 0 14px;font-size:11.5px;font-weight:600;letter-spacing:.08em;
+  color:#86868b;text-transform:uppercase}
+.evo-info-papers{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.evo-info-papers li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px}
+.evo-info-papers .p-rank{font-family:"Times New Roman",Georgia,serif;font-size:14px;
+  color:#b3aecf;line-height:1.55;text-align:right}
+.p-title{font-size:13.5px;line-height:1.5;color:#242437;font-weight:500;
+  font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif}
+.p-meta{margin-top:3px;font-size:11.5px;color:#8b8b9c;font-variant-numeric:tabular-nums;
+  font-family:"Helvetica Neue",Arial,sans-serif}
+.p-meta a{color:#5268a6;text-decoration:none;border-bottom:1px solid rgba(82,104,166,.3)}
+.p-meta a:hover{border-bottom-color:#5268a6}
+.evo-info-empty{display:block!important;font-size:12.5px;color:#9a9aab}
+.evo-info-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;
+  border:1px solid rgba(38,34,119,.12);background:rgba(255,255,255,.85);color:#55556b;
+  font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:.15s}
+.evo-info-close:hover{background:#262277;color:#fff;border-color:#262277}
+
+@media (max-width:980px){
+  .evo-info-main{grid-template-columns:1fr;gap:24px;padding-right:8px}
+}
